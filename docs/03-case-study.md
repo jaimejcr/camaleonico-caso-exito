@@ -67,21 +67,21 @@ Proyecto de optimización sobre `camaleonicodigital.es` para convertirlo en un c
 - M1 — Repo mínimo + documentación base
 - M2 — Baseline mínima oficial
 - M3 — Auditoría rápida + backlog priorizado
+- M4 — Clonado de producción a LocalWP
 
-### Milestone actual
-- M4 — Preparación del clon en LocalWP
+### Milestone siguiente
+- M5 — Primer bloque de optimización local
 
 ### Checklist operativa de clonación a LocalWP
 1. Exportar la base de datos desde producción
 2. Obtener una copia de `wp-content`
 3. Crear el sitio destino en LocalWP
 4. Importar base de datos y archivos
-5. Ajustar `wp-config` si aplica
-6. Ejecutar search-replace del dominio de producción al dominio local
+5. Ejecutar search-replace del dominio de producción al dominio local
+6. Bloquear indexación local
 7. Verificar carga de medios, enlaces internos y páginas clave
 8. Confirmar funcionamiento de plugins críticos
-9. Bloquear indexación local
-10. Verificar que el clon reproduce producción con fidelidad suficiente antes de optimizar
+9. Validar paridad funcional con producción antes de optimizar
 
 ## 5. Acciones ejecutadas
 - Inventario inicial de WordPress en producción
@@ -89,9 +89,44 @@ Proyecto de optimización sobre `camaleonicodigital.es` para convertirlo en un c
 - Revisión de LiteSpeed Cache y Yoast SEO
 - Baseline móvil de Home y Servicios
 - Auditoría rápida y backlog priorizado
+- Exportación de base de datos de producción
+- Descarga de `wp-content` por FTPS
+- Creación de sitio local en LocalWP
+- Sustitución del `wp-content` local por el de producción
+- Detección de incidencia en el dump SQL
+- Limpieza del dump para eliminar instrucciones `CREATE DATABASE` y `USE`
+- Reimportación correcta en la base local
+- Search-replace de dominio y regeneración de enlaces permanentes
+- Validación funcional de Home y Servicios en local
+
+### Incidencia relevante durante la clonación
+La primera importación del dump SQL no cargó la base de datos real del sitio.  
+El clon local intentaba usar `twentytwentyfive`, mientras que los archivos del sitio contenían `betheme`.
+
+#### Causa raíz
+El dump SQL incluía instrucciones de base de datos no aptas para importación directa en LocalWP:
+- `CREATE DATABASE IF NOT EXISTS ...`
+- `USE ...`
+
+Eso provocaba que el import intentara trabajar sobre otra base distinta a la del entorno local.
+
+#### Corrección aplicada
+- inspección del SQL
+- creación de una versión limpia del dump
+- reset de la base local
+- import del dump corregido
+- actualización de `home` y `siteurl`
+- validación posterior con WP-CLI
 
 ## 6. Resultados obtenidos
-Pendiente de ejecución de mejoras.
+### Resultado del milestone M4
+- clon local funcional
+- Home local carga: sí
+- Servicios local carga: sí
+- Imágenes principales cargan: sí
+- Redirección a producción: no
+- Errores visibles: ninguno
+- Diferencias claras respecto a producción: ninguna
 
 ## 7. Stack y herramientas utilizadas
 - WordPress
@@ -102,6 +137,8 @@ Pendiente de ejecución de mejoras.
 - PageSpeed Insights
 - LiteSpeed Cache
 - Yoast SEO
+- WP-CLI
+- FileZilla / FTPS
 
 ## 8. Evidencias y enlaces
 - Producción: `https://camaleonicodigital.es/`
@@ -112,8 +149,9 @@ Pendiente de ejecución de mejoras.
 - El “antes” debe documentarse antes de tocar el sitio
 - La baseline y el backlog dan contexto real a cualquier optimización
 - El repositorio aporta valor cuando refleja decisiones y método, no solo resultados
+- Un dump SQL exportado desde hosting puede requerir limpieza antes de importarlo en LocalWP
 
 ### Próximos pasos
-- Preparar clon funcional en LocalWP
-- Verificar paridad con producción
-- Iniciar pruebas controladas de optimización
+- Identificar el elemento LCP real de la home
+- Identificar qué scripts/terceros disparan el TBT en servicios
+- Preparar el primer bloque de optimización local
