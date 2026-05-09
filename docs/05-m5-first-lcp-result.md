@@ -42,3 +42,21 @@ Before I move on, I still want to confirm which element is now responsible for t
 That will tell me whether:
 - the new hero still needs another pass
 - or the bottleneck has shifted to another resource on the page
+
+## Hero image follow-up
+After the first round of testing, I replaced the hero image with a new PNG export that looked visually correct but turned out to be far too heavy for the page.
+
+That test made the issue obvious: the visual direction was not the problem, but the image format and weight were.
+
+I then replaced it with a lighter WebP version (`1024x480`, 26 KB), which brought the home page back to a much healthier result.
+
+### Updated local result
+- Local mobile LCP: `5.3 s`
+- Local mobile score: `71`
+
+## What I confirmed
+At this point, I can treat the new hero as a valid base:
+- the slider is gone from the critical area
+- the main heading is now real text
+- the hero image is lightweight enough to support the design
+- the home performs much better than the original local starting point
